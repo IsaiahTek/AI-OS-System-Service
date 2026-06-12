@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core-engine",
+    "crates/ai-orchestrator",
+    "crates/tool-runtime",
+    "crates/memory",
+    "crates/security",
+    "crates/os-adapter/windows",
+    "crates/os-adapter/linux",
+    "crates/os-adapter/macos",
+    "crates/os-adapter/android",
+    "crates/ipc",
+    "crates/shared-types",
+    "cli",
+    "api"
+]
+
+[workspace.dependencies]
+tokio = { version = "1.37", features = ["full"] }
+tonic = "0.11"
+tonic-build = "0.11"
+prost = "0.12"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+async-trait = "0.1"
+anyhow = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"

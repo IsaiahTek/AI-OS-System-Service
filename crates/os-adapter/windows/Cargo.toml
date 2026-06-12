@@ -1,0 +1,12 @@
+[package]
+name = "os-adapter-windows"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+shared-types = { path = "../../shared-types" }
+tokio = { workspace = true }
+async-trait = { workspace = true }
+anyhow = { workspace = true }
+sysinfo = "0.30"
+futures = "0.3"

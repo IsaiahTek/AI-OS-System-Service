@@ -1,0 +1,12 @@
+[package]
+name = "cli"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio.workspace = true
+tonic.workspace = true
+ipc = { path = "../crates/ipc" }
+serde_json.workspace = true
+clap = { version = "4.5", features = ["derive"] }
+shared-types = { path = "../crates/shared-types" }

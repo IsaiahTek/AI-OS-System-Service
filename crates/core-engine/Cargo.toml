@@ -1,0 +1,29 @@
+[package]
+name = "core-engine"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio.workspace = true
+tonic.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+anyhow.workspace = true
+
+ipc = { path = "../ipc" }
+shared-types = { path = "../shared-types" }
+security = { path = "../security" }
+tool-runtime = { path = "../tool-runtime" }
+serde_json.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+os-adapter-linux = { path = "../os-adapter/linux" }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+os-adapter-windows = { path = "../os-adapter/windows" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+os-adapter-macos = { path = "../os-adapter/macos" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+os-adapter-android = { path = "../os-adapter/android" }

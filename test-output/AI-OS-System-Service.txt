@@ -1,0 +1,2971 @@
+{
+  "system_info": {
+    "hostname": "isaiah-Latitude-E6530",
+    "os_name": "Ubuntu",
+    "os_version": "24.04",
+    "kernel_version": "6.16.7-061607-generic",
+    "architecture": "x86_64",
+    "cpu_count": 4,
+    "total_memory": 16675299328,
+    "available_memory": 4137586688,
+    "uptime": 78405,
+    "boot_time": 1780153767
+  },
+  "cpu_info": {
+    "model_name": "",
+    "vendor": "",
+    "frequency": 0,
+    "core_count": 2,
+    "thread_count": 4,
+    "current_usage_percent": 17.277271
+  },
+  "memory_info": {
+    "total": 16675299328,
+    "available": 4194484224,
+    "used": 12480815104,
+    "swap_total": 4294963200,
+    "swap_used": 1825345536
+  },
+  "disks": [
+    {
+      "mount_point": "/",
+      "filesystem": "ext4",
+      "total_space": 706149031936,
+      "available_space": 98132455424,
+      "usage_percent": 86.10316
+    },
+    {
+      "mount_point": "/var/snap/firefox/common/host-hunspell",
+      "filesystem": "ext4",
+      "total_space": 706149031936,
+      "available_space": 98132455424,
+      "usage_percent": 86.10316
+    },
+    {
+      "mount_point": "/boot",
+      "filesystem": "ext4",
+      "total_space": 451350528,
+      "available_space": 149200896,
+      "usage_percent": 66.94345
+    },
+    {
+      "mount_point": "/boot/efi",
+      "filesystem": "vfat",
+      "total_space": 1124995072,
+      "available_space": 1118556160,
+      "usage_percent": 0.57235026
+    }
+  ],
+  "network_interfaces": [
+    {
+      "interface_name": "enp7s0",
+      "ipv4_addresses": [],
+      "ipv6_addresses": [],
+      "mac_address": "34:e6:d7:71:61:53",
+      "bytes_received": 0,
+      "bytes_sent": 0
+    },
+    {
+      "interface_name": "lo",
+      "ipv4_addresses": [],
+      "ipv6_addresses": [],
+      "mac_address": "00:00:00:00:00:00",
+      "bytes_received": 308808199,
+      "bytes_sent": 308808199
+    },
+    {
+      "interface_name": "wlp6s0",
+      "ipv4_addresses": [],
+      "ipv6_addresses": [],
+      "mac_address": "34:e6:ad:87:b7:89",
+      "bytes_received": 1655051880,
+      "bytes_sent": 249912994
+    },
+    {
+      "interface_name": "enxac8125ffb448",
+      "ipv4_addresses": [],
+      "ipv6_addresses": [],
+      "mac_address": "ac:81:25:ff:b4:48",
+      "bytes_received": 108068639,
+      "bytes_sent": 64610334
+    }
+  ],
+  "battery_info": null,
+  "top_processes": [
+    {
+      "pid": 3516,
+      "parent_pid": 3506,
+      "process_name": "qemu-system-x86",
+      "display_name": "qemu-system-x86",
+      "executable_path": "/usr/bin/qemu-system-x86_64",
+      "command_line": "qemu-system-x86_64 -accel kvm -cpu host -machine q35 -m 3975 -smp 4 -kernel /opt/docker-desktop/linuxkit/kernel -append init=/init loglevel=1 root=/dev/vdb rootfstype=erofs ro vsyscall=emulate panic=0 eth0.dhcp eth1.dhcp linuxkit.unified_cgroup_hierarchy=1     vpnkit.connect=tcp+connect://192.168.65.2:38777 console=ttyS0 -serial pipe:/tmp/qemu-console381331800/fifo -netdev user,id=net0,ipv6=off,net=192.168.65.0/24,dhcpstart=192.168.65.9 -device virtio-net-pci,netdev=net0 -vga none -nographic -monitor none -drive if=none,file=/home/isaiah/.docker/desktop/vms/0/data/Docker.raw,format=raw,id=hd0 -device virtio-blk-pci,drive=hd0,serial=dummyserial -drive if=none,file=/opt/docker-desktop/linuxkit/boot.img,format=raw,id=hd1,readonly=on -device virtio-blk-pci,drive=hd1,serial=dummyserial -object memory-backend-memfd,id=mem,size=3975M,share=on -numa node,memdev=mem -chardev socket,id=char0,path=/home/isaiah/.docker/desktop/virtiofs.sock0 -device vhost-user-fs-pci,queue-size=1024,chardev=char0,tag=virtiofs0",
+      "cpu_usage_percent": 0.9374055,
+      "memory_usage_bytes": 1035108352,
+      "start_time": 1780153866,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 3506,
+      "parent_pid": 3342,
+      "process_name": "qemu-system-x86",
+      "display_name": "qemu-system-x86",
+      "executable_path": "/usr/bin/qemu-system-x86_64",
+      "command_line": "qemu-system-x86_64 -accel kvm -cpu host -machine q35 -m 3975 -smp 4 -kernel /opt/docker-desktop/linuxkit/kernel -append init=/init loglevel=1 root=/dev/vdb rootfstype=erofs ro vsyscall=emulate panic=0 eth0.dhcp eth1.dhcp linuxkit.unified_cgroup_hierarchy=1     vpnkit.connect=tcp+connect://192.168.65.2:38777 console=ttyS0 -serial pipe:/tmp/qemu-console381331800/fifo -netdev user,id=net0,ipv6=off,net=192.168.65.0/24,dhcpstart=192.168.65.9 -device virtio-net-pci,netdev=net0 -vga none -nographic -monitor none -drive if=none,file=/home/isaiah/.docker/desktop/vms/0/data/Docker.raw,format=raw,id=hd0 -device virtio-blk-pci,drive=hd0,serial=dummyserial -drive if=none,file=/opt/docker-desktop/linuxkit/boot.img,format=raw,id=hd1,readonly=on -device virtio-blk-pci,drive=hd1,serial=dummyserial -object memory-backend-memfd,id=mem,size=3975M,share=on -numa node,memdev=mem -chardev socket,id=char0,path=/home/isaiah/.docker/desktop/virtiofs.sock0 -device vhost-user-fs-pci,queue-size=1024,chardev=char0,tag=virtiofs0",
+      "cpu_usage_percent": 3.8573482,
+      "memory_usage_bytes": 1035108352,
+      "start_time": 1780153865,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 3518,
+      "parent_pid": 3506,
+      "process_name": "qemu-system-x86",
+      "display_name": "qemu-system-x86",
+      "executable_path": "/usr/bin/qemu-system-x86_64",
+      "command_line": "qemu-system-x86_64 -accel kvm -cpu host -machine q35 -m 3975 -smp 4 -kernel /opt/docker-desktop/linuxkit/kernel -append init=/init loglevel=1 root=/dev/vdb rootfstype=erofs ro vsyscall=emulate panic=0 eth0.dhcp eth1.dhcp linuxkit.unified_cgroup_hierarchy=1     vpnkit.connect=tcp+connect://192.168.65.2:38777 console=ttyS0 -serial pipe:/tmp/qemu-console381331800/fifo -netdev user,id=net0,ipv6=off,net=192.168.65.0/24,dhcpstart=192.168.65.9 -device virtio-net-pci,netdev=net0 -vga none -nographic -monitor none -drive if=none,file=/home/isaiah/.docker/desktop/vms/0/data/Docker.raw,format=raw,id=hd0 -device virtio-blk-pci,drive=hd0,serial=dummyserial -drive if=none,file=/opt/docker-desktop/linuxkit/boot.img,format=raw,id=hd1,readonly=on -device virtio-blk-pci,drive=hd1,serial=dummyserial -object memory-backend-memfd,id=mem,size=3975M,share=on -numa node,memdev=mem -chardev socket,id=char0,path=/home/isaiah/.docker/desktop/virtiofs.sock0 -device vhost-user-fs-pci,queue-size=1024,chardev=char0,tag=virtiofs0",
+      "cpu_usage_percent": 0.9185062,
+      "memory_usage_bytes": 1035108352,
+      "start_time": 1780153866,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 3515,
+      "parent_pid": 3506,
+      "process_name": "qemu-system-x86",
+      "display_name": "qemu-system-x86",
+      "executable_path": "/usr/bin/qemu-system-x86_64",
+      "command_line": "qemu-system-x86_64 -accel kvm -cpu host -machine q35 -m 3975 -smp 4 -kernel /opt/docker-desktop/linuxkit/kernel -append init=/init loglevel=1 root=/dev/vdb rootfstype=erofs ro vsyscall=emulate panic=0 eth0.dhcp eth1.dhcp linuxkit.unified_cgroup_hierarchy=1     vpnkit.connect=tcp+connect://192.168.65.2:38777 console=ttyS0 -serial pipe:/tmp/qemu-console381331800/fifo -netdev user,id=net0,ipv6=off,net=192.168.65.0/24,dhcpstart=192.168.65.9 -device virtio-net-pci,netdev=net0 -vga none -nographic -monitor none -drive if=none,file=/home/isaiah/.docker/desktop/vms/0/data/Docker.raw,format=raw,id=hd0 -device virtio-blk-pci,drive=hd0,serial=dummyserial -drive if=none,file=/opt/docker-desktop/linuxkit/boot.img,format=raw,id=hd1,readonly=on -device virtio-blk-pci,drive=hd1,serial=dummyserial -object memory-backend-memfd,id=mem,size=3975M,share=on -numa node,memdev=mem -chardev socket,id=char0,path=/home/isaiah/.docker/desktop/virtiofs.sock0 -device vhost-user-fs-pci,queue-size=1024,chardev=char0,tag=virtiofs0",
+      "cpu_usage_percent": 1.033792,
+      "memory_usage_bytes": 1035108352,
+      "start_time": 1780153866,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 3521,
+      "parent_pid": 3506,
+      "process_name": "kvm-nx-lpage-re",
+      "display_name": "kvm-nx-lpage-re",
+      "executable_path": "/usr/bin/qemu-system-x86_64",
+      "command_line": "qemu-system-x86_64 -accel kvm -cpu host -machine q35 -m 3975 -smp 4 -kernel /opt/docker-desktop/linuxkit/kernel -append init=/init loglevel=1 root=/dev/vdb rootfstype=erofs ro vsyscall=emulate panic=0 eth0.dhcp eth1.dhcp linuxkit.unified_cgroup_hierarchy=1     vpnkit.connect=tcp+connect://192.168.65.2:38777 console=ttyS0 -serial pipe:/tmp/qemu-console381331800/fifo -netdev user,id=net0,ipv6=off,net=192.168.65.0/24,dhcpstart=192.168.65.9 -device virtio-net-pci,netdev=net0 -vga none -nographic -monitor none -drive if=none,file=/home/isaiah/.docker/desktop/vms/0/data/Docker.raw,format=raw,id=hd0 -device virtio-blk-pci,drive=hd0,serial=dummyserial -drive if=none,file=/opt/docker-desktop/linuxkit/boot.img,format=raw,id=hd1,readonly=on -device virtio-blk-pci,drive=hd1,serial=dummyserial -object memory-backend-memfd,id=mem,size=3975M,share=on -numa node,memdev=mem -chardev socket,id=char0,path=/home/isaiah/.docker/desktop/virtiofs.sock0 -device vhost-user-fs-pci,queue-size=1024,chardev=char0,tag=virtiofs0",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 1035108352,
+      "start_time": 1780153866,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 3517,
+      "parent_pid": 3506,
+      "process_name": "qemu-system-x86",
+      "display_name": "qemu-system-x86",
+      "executable_path": "/usr/bin/qemu-system-x86_64",
+      "command_line": "qemu-system-x86_64 -accel kvm -cpu host -machine q35 -m 3975 -smp 4 -kernel /opt/docker-desktop/linuxkit/kernel -append init=/init loglevel=1 root=/dev/vdb rootfstype=erofs ro vsyscall=emulate panic=0 eth0.dhcp eth1.dhcp linuxkit.unified_cgroup_hierarchy=1     vpnkit.connect=tcp+connect://192.168.65.2:38777 console=ttyS0 -serial pipe:/tmp/qemu-console381331800/fifo -netdev user,id=net0,ipv6=off,net=192.168.65.0/24,dhcpstart=192.168.65.9 -device virtio-net-pci,netdev=net0 -vga none -nographic -monitor none -drive if=none,file=/home/isaiah/.docker/desktop/vms/0/data/Docker.raw,format=raw,id=hd0 -device virtio-blk-pci,drive=hd0,serial=dummyserial -drive if=none,file=/opt/docker-desktop/linuxkit/boot.img,format=raw,id=hd1,readonly=on -device virtio-blk-pci,drive=hd1,serial=dummyserial -object memory-backend-memfd,id=mem,size=3975M,share=on -numa node,memdev=mem -chardev socket,id=char0,path=/home/isaiah/.docker/desktop/virtiofs.sock0 -device vhost-user-fs-pci,queue-size=1024,chardev=char0,tag=virtiofs0",
+      "cpu_usage_percent": 0.9128364,
+      "memory_usage_bytes": 1035108352,
+      "start_time": 1780153866,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 3509,
+      "parent_pid": 3506,
+      "process_name": "qemu-system-x86",
+      "display_name": "qemu-system-x86",
+      "executable_path": "/usr/bin/qemu-system-x86_64",
+      "command_line": "qemu-system-x86_64 -accel kvm -cpu host -machine q35 -m 3975 -smp 4 -kernel /opt/docker-desktop/linuxkit/kernel -append init=/init loglevel=1 root=/dev/vdb rootfstype=erofs ro vsyscall=emulate panic=0 eth0.dhcp eth1.dhcp linuxkit.unified_cgroup_hierarchy=1     vpnkit.connect=tcp+connect://192.168.65.2:38777 console=ttyS0 -serial pipe:/tmp/qemu-console381331800/fifo -netdev user,id=net0,ipv6=off,net=192.168.65.0/24,dhcpstart=192.168.65.9 -device virtio-net-pci,netdev=net0 -vga none -nographic -monitor none -drive if=none,file=/home/isaiah/.docker/desktop/vms/0/data/Docker.raw,format=raw,id=hd0 -device virtio-blk-pci,drive=hd0,serial=dummyserial -drive if=none,file=/opt/docker-desktop/linuxkit/boot.img,format=raw,id=hd1,readonly=on -device virtio-blk-pci,drive=hd1,serial=dummyserial -object memory-backend-memfd,id=mem,size=3975M,share=on -numa node,memdev=mem -chardev socket,id=char0,path=/home/isaiah/.docker/desktop/virtiofs.sock0 -device vhost-user-fs-pci,queue-size=1024,chardev=char0,tag=virtiofs0",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 1035108352,
+      "start_time": 1780153865,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 29244,
+      "parent_pid": 29238,
+      "process_name": "Compositor",
+      "display_name": "Compositor",
+      "executable_path": "/home/isaiah/Downloads/Antigravity/antigravity",
+      "command_line": "/home/isaiah/Downloads/Antigravity/antigravity --type=zygote",
+      "cpu_usage_percent": 0.10016631,
+      "memory_usage_bytes": 679505920,
+      "start_time": 1780212475,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 29681,
+      "parent_pid": 29238,
+      "process_name": "VideoFrameCompo",
+      "display_name": "VideoFrameCompo",
+      "executable_path": "/home/isaiah/Downloads/Antigravity/antigravity",
+      "command_line": "/home/isaiah/Downloads/Antigravity/antigravity --type=zygote",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 679505920,
+      "start_time": 1780212580,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 30161,
+      "parent_pid": 29238,
+      "process_name": "DedicatedWorker",
+      "display_name": "DedicatedWorker",
+      "executable_path": "/home/isaiah/Downloads/Antigravity/antigravity",
+      "command_line": "/home/isaiah/Downloads/Antigravity/antigravity --type=zygote",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 679505920,
+      "start_time": 1780212595,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 29242,
+      "parent_pid": 29238,
+      "process_name": "Chrome_ChildIOT",
+      "display_name": "Google Chrome",
+      "executable_path": "/home/isaiah/Downloads/Antigravity/antigravity",
+      "command_line": "/home/isaiah/Downloads/Antigravity/antigravity --type=zygote",
+      "cpu_usage_percent": 0.068037495,
+      "memory_usage_bytes": 679505920,
+      "start_time": 1780212475,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Browser"
+    },
+    {
+      "pid": 29238,
+      "parent_pid": 13013,
+      "process_name": "antigravity",
+      "display_name": "antigravity",
+      "executable_path": "/home/isaiah/Downloads/Antigravity/antigravity",
+      "command_line": "/home/isaiah/Downloads/Antigravity/antigravity --type=zygote",
+      "cpu_usage_percent": 1.1339582,
+      "memory_usage_bytes": 679505920,
+      "start_time": 1780212474,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 29680,
+      "parent_pid": 29238,
+      "process_name": "Media",
+      "display_name": "Media",
+      "executable_path": "/home/isaiah/Downloads/Antigravity/antigravity",
+      "command_line": "/home/isaiah/Downloads/Antigravity/antigravity --type=zygote",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 679505920,
+      "start_time": 1780212580,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 29243,
+      "parent_pid": 29238,
+      "process_name": "ThreadPoolForeg",
+      "display_name": "ThreadPoolForeg",
+      "executable_path": "/home/isaiah/Downloads/Antigravity/antigravity",
+      "command_line": "/home/isaiah/Downloads/Antigravity/antigravity --type=zygote",
+      "cpu_usage_percent": 0.096386455,
+      "memory_usage_bytes": 679505920,
+      "start_time": 1780212475,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 29293,
+      "parent_pid": 29238,
+      "process_name": "MemoryInfra",
+      "display_name": "MemoryInfra",
+      "executable_path": "/home/isaiah/Downloads/Antigravity/antigravity",
+      "command_line": "/home/isaiah/Downloads/Antigravity/antigravity --type=zygote",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 679505920,
+      "start_time": 1780212478,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 29241,
+      "parent_pid": 29238,
+      "process_name": "ThreadPoolForeg",
+      "display_name": "ThreadPoolForeg",
+      "executable_path": "/home/isaiah/Downloads/Antigravity/antigravity",
+      "command_line": "/home/isaiah/Downloads/Antigravity/antigravity --type=zygote",
+      "cpu_usage_percent": 0.115285754,
+      "memory_usage_bytes": 679505920,
+      "start_time": 1780212475,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 29246,
+      "parent_pid": 29238,
+      "process_name": "ThreadPoolForeg",
+      "display_name": "ThreadPoolForeg",
+      "executable_path": "/home/isaiah/Downloads/Antigravity/antigravity",
+      "command_line": "/home/isaiah/Downloads/Antigravity/antigravity --type=zygote",
+      "cpu_usage_percent": 0.0869368,
+      "memory_usage_bytes": 679505920,
+      "start_time": 1780212475,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 29240,
+      "parent_pid": 29238,
+      "process_name": "ThreadPoolServi",
+      "display_name": "ThreadPoolServi",
+      "executable_path": "/home/isaiah/Downloads/Antigravity/antigravity",
+      "command_line": "/home/isaiah/Downloads/Antigravity/antigravity --type=zygote",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 679505920,
+      "start_time": 1780212475,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 29239,
+      "parent_pid": 29238,
+      "process_name": "PerfettoTrace",
+      "display_name": "PerfettoTrace",
+      "executable_path": "/home/isaiah/Downloads/Antigravity/antigravity",
+      "command_line": "/home/isaiah/Downloads/Antigravity/antigravity --type=zygote",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 679505920,
+      "start_time": 1780212475,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 29245,
+      "parent_pid": 29238,
+      "process_name": "ThreadPoolSingl",
+      "display_name": "ThreadPoolSingl",
+      "executable_path": "/home/isaiah/Downloads/Antigravity/antigravity",
+      "command_line": "/home/isaiah/Downloads/Antigravity/antigravity --type=zygote",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 679505920,
+      "start_time": 1780212475,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4547,
+      "parent_pid": 3918,
+      "process_name": "ThreadPoolForeg",
+      "display_name": "ThreadPoolForeg",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153880,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4176,
+      "parent_pid": 3918,
+      "process_name": "Chrome_IOThread",
+      "display_name": "Google Chrome",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.68982464,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153879,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Browser"
+    },
+    {
+      "pid": 4174,
+      "parent_pid": 3918,
+      "process_name": "ThreadPoolSingl",
+      "display_name": "ThreadPoolSingl",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0037798611,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153879,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4170,
+      "parent_pid": 3918,
+      "process_name": "PerfettoTrace",
+      "display_name": "PerfettoTrace",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153879,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4335,
+      "parent_pid": 3918,
+      "process_name": "chrome",
+      "display_name": "Google Chrome",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153880,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Browser"
+    },
+    {
+      "pid": 4169,
+      "parent_pid": 3918,
+      "process_name": "HangWatcher",
+      "display_name": "HangWatcher",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0018899306,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153879,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4734,
+      "parent_pid": 3918,
+      "process_name": "ThreadPoolForeg",
+      "display_name": "ThreadPoolForeg",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153881,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4349,
+      "parent_pid": 3918,
+      "process_name": "pool-spawner",
+      "display_name": "pool-spawner",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153880,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4351,
+      "parent_pid": 3918,
+      "process_name": "dconf worker",
+      "display_name": "dconf worker",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153880,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4171,
+      "parent_pid": 3918,
+      "process_name": "ThreadPoolServi",
+      "display_name": "ThreadPoolServi",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0113395825,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153879,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4730,
+      "parent_pid": 3918,
+      "process_name": "ThreadPoolForeg",
+      "display_name": "ThreadPoolForeg",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153881,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4352,
+      "parent_pid": 3918,
+      "process_name": "gdbus",
+      "display_name": "gdbus",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153880,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4550,
+      "parent_pid": 3918,
+      "process_name": "ThreadPoolForeg",
+      "display_name": "ThreadPoolForeg",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0075597223,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153880,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4736,
+      "parent_pid": 3918,
+      "process_name": "ThreadPoolForeg",
+      "display_name": "ThreadPoolForeg",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153881,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4545,
+      "parent_pid": 3918,
+      "process_name": "ThreadPoolForeg",
+      "display_name": "ThreadPoolForeg",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153880,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4733,
+      "parent_pid": 3918,
+      "process_name": "ThreadPoolForeg",
+      "display_name": "ThreadPoolForeg",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153881,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4735,
+      "parent_pid": 3918,
+      "process_name": "ThreadPoolForeg",
+      "display_name": "ThreadPoolForeg",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153881,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4443,
+      "parent_pid": 3918,
+      "process_name": "CrShutdownDetec",
+      "display_name": "CrShutdownDetec",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153880,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4618,
+      "parent_pid": 3918,
+      "process_name": "CompositorTileW",
+      "display_name": "CompositorTileW",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0113395825,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153881,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4617,
+      "parent_pid": 3918,
+      "process_name": "CacheThread_Blo",
+      "display_name": "CacheThread_Blo",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0018899306,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153881,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4149,
+      "parent_pid": 3918,
+      "process_name": "chrome",
+      "display_name": "Google Chrome",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153878,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Browser"
+    },
+    {
+      "pid": 4544,
+      "parent_pid": 3918,
+      "process_name": "ThreadPoolForeg",
+      "display_name": "ThreadPoolForeg",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.03023889,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153880,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 18242,
+      "parent_pid": 3918,
+      "process_name": "Gamepad polling",
+      "display_name": "Gamepad polling",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780168680,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4548,
+      "parent_pid": 3918,
+      "process_name": "ThreadPoolForeg",
+      "display_name": "ThreadPoolForeg",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153880,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4619,
+      "parent_pid": 3918,
+      "process_name": "VideoCaptureThr",
+      "display_name": "VideoCaptureThr",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153881,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 20336,
+      "parent_pid": 3918,
+      "process_name": "Chrome_DevTools",
+      "display_name": "Google Chrome",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780170239,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Browser"
+    },
+    {
+      "pid": 4175,
+      "parent_pid": 3918,
+      "process_name": "inotify_reader",
+      "display_name": "inotify_reader",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153879,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 4177,
+      "parent_pid": 3918,
+      "process_name": "MemoryInfra",
+      "display_name": "MemoryInfra",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.12662534,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153879,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    },
+    {
+      "pid": 3918,
+      "parent_pid": 2383,
+      "process_name": "chrome",
+      "display_name": "Google Chrome",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 3.071137,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153871,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Browser"
+    },
+    {
+      "pid": 4546,
+      "parent_pid": 3918,
+      "process_name": "ThreadPoolForeg",
+      "display_name": "ThreadPoolForeg",
+      "executable_path": "/opt/google/chrome/chrome",
+      "command_line": "/opt/google/chrome/chrome",
+      "cpu_usage_percent": 0.0,
+      "memory_usage_bytes": 676827136,
+      "start_time": 1780153880,
+      "status": "Sleep",
+      "user": "isaiah",
+      "category": "Unknown"
+    }
+  ],
+  "top_applications": [
+    {
+      "name": "ThreadPoolForeg",
+      "process_count": 164,
+      "total_cpu_usage": 4.08036,
+      "total_memory_usage": 44494540800
+    },
+    {
+      "name": "antigravity",
+      "process_count": 138,
+      "total_cpu_usage": 9.9126835,
+      "total_memory_usage": 24197120000
+    },
+    {
+      "name": "Google Chrome",
+      "process_count": 94,
+      "total_cpu_usage": 44.120426,
+      "total_memory_usage": 21053353984
+    },
+    {
+      "name": "ThreadPoolSingl",
+      "process_count": 44,
+      "total_cpu_usage": 0.066147566,
+      "total_memory_usage": 13214945280
+    },
+    {
+      "name": "ThreadPoolServi",
+      "process_count": 56,
+      "total_cpu_usage": 0.020789236,
+      "total_memory_usage": 12359110656
+    },
+    {
+      "name": "language_server",
+      "process_count": 47,
+      "total_cpu_usage": 34.290905,
+      "total_memory_usage": 10668584960
+    },
+    {
+      "name": "PerfettoTrace",
+      "process_count": 43,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 10507264000
+    },
+    {
+      "name": "MemoryInfra",
+      "process_count": 30,
+      "total_cpu_usage": 0.14363472,
+      "total_memory_usage": 8769978368
+    },
+    {
+      "name": "Compositor",
+      "process_count": 26,
+      "total_cpu_usage": 9.300347,
+      "total_memory_usage": 7559487488
+    },
+    {
+      "name": "HangWatcher",
+      "process_count": 27,
+      "total_cpu_usage": 0.009449653,
+      "total_memory_usage": 6813503488
+    },
+    {
+      "name": "libuv-worker",
+      "process_count": 40,
+      "total_cpu_usage": 0.07181735,
+      "total_memory_usage": 6766952448
+    },
+    {
+      "name": "qemu-system-x86",
+      "process_count": 6,
+      "total_cpu_usage": 7.6598883,
+      "total_memory_usage": 6210650112
+    },
+    {
+      "name": "Media",
+      "process_count": 10,
+      "total_cpu_usage": 0.013229513,
+      "total_memory_usage": 4827713536
+    },
+    {
+      "name": "DedicatedWorker",
+      "process_count": 8,
+      "total_cpu_usage": 0.57075906,
+      "total_memory_usage": 4549394432
+    },
+    {
+      "name": "Docker",
+      "process_count": 75,
+      "total_cpu_usage": 5.2918034,
+      "total_memory_usage": 4457836544
+    },
+    {
+      "name": "VideoFrameCompo",
+      "process_count": 8,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 3930009600
+    },
+    {
+      "name": "DelayedTaskSche",
+      "process_count": 19,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 3297239040
+    },
+    {
+      "name": "pool-org.gnome.",
+      "process_count": 32,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 3133554688
+    },
+    {
+      "name": "gmain",
+      "process_count": 91,
+      "total_cpu_usage": 0.034018755,
+      "total_memory_usage": 2926989312
+    },
+    {
+      "name": "pool-spawner",
+      "process_count": 89,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 2904788992
+    },
+    {
+      "name": "gdbus",
+      "process_count": 88,
+      "total_cpu_usage": 0.103946164,
+      "total_memory_usage": 2901295104
+    },
+    {
+      "name": "inotify_reader",
+      "process_count": 14,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 2595115008
+    },
+    {
+      "name": "dconf worker",
+      "process_count": 41,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 2444791808
+    },
+    {
+      "name": "dav1d-worker",
+      "process_count": 4,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 2110308352
+    },
+    {
+      "name": "ServiceWorker t",
+      "process_count": 8,
+      "total_cpu_usage": 0.1984427,
+      "total_memory_usage": 2005745664
+    },
+    {
+      "name": "JS Helper",
+      "process_count": 16,
+      "total_cpu_usage": 0.009449653,
+      "total_memory_usage": 1916780544
+    },
+    {
+      "name": "gnome-shell",
+      "process_count": 3,
+      "total_cpu_usage": 3.6872544,
+      "total_memory_usage": 1105993728
+    },
+    {
+      "name": "sandbox_ipc_thr",
+      "process_count": 3,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 1063251968
+    },
+    {
+      "name": "VideoCaptureThr",
+      "process_count": 3,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 1063251968
+    },
+    {
+      "name": "CrShutdownDetec",
+      "process_count": 3,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 1063251968
+    },
+    {
+      "name": "CompositorTileW",
+      "process_count": 3,
+      "total_cpu_usage": 0.013229514,
+      "total_memory_usage": 1063251968
+    },
+    {
+      "name": "kvm-nx-lpage-re",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 1035108352
+    },
+    {
+      "name": "CacheThread_Blo",
+      "process_count": 2,
+      "total_cpu_usage": 0.0018899306,
+      "total_memory_usage": 964423680
+    },
+    {
+      "name": "threaded-ml",
+      "process_count": 6,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 903335936
+    },
+    {
+      "name": "WebRTC_Signalin",
+      "process_count": 2,
+      "total_cpu_usage": 0.0056697917,
+      "total_memory_usage": 897703936
+    },
+    {
+      "name": "WebRTC_W_and_N",
+      "process_count": 2,
+      "total_cpu_usage": 0.0075597223,
+      "total_memory_usage": 897703936
+    },
+    {
+      "name": "DartWorker",
+      "process_count": 4,
+      "total_cpu_usage": 0.20978227,
+      "total_memory_usage": 762904576
+    },
+    {
+      "name": "dart:io EventHa",
+      "process_count": 4,
+      "total_cpu_usage": 0.022679165,
+      "total_memory_usage": 762904576
+    },
+    {
+      "name": "gnome-:traceq0",
+      "process_count": 2,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 737329152
+    },
+    {
+      "name": "gnome-sh:gdrv0",
+      "process_count": 2,
+      "total_cpu_usage": 0.009449652,
+      "total_memory_usage": 737329152
+    },
+    {
+      "name": "dart:io Process",
+      "process_count": 2,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 692477952
+    },
+    {
+      "name": "Gamepad polling",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 676827136
+    },
+    {
+      "name": "dart:analysis_s",
+      "process_count": 1,
+      "total_cpu_usage": 0.03023889,
+      "total_memory_usage": 607019008
+    },
+    {
+      "name": "AudioOutputDevi",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 527577088
+    },
+    {
+      "name": "gnome-software",
+      "process_count": 5,
+      "total_cpu_usage": 0.03212882,
+      "total_memory_usage": 501452800
+    },
+    {
+      "name": "pw-data-loop",
+      "process_count": 6,
+      "total_cpu_usage": 0.08504687,
+      "total_memory_usage": 434085888
+    },
+    {
+      "name": "snapd",
+      "process_count": 14,
+      "total_cpu_usage": 0.034018748,
+      "total_memory_usage": 401809408
+    },
+    {
+      "name": "pool-gnome-shel",
+      "process_count": 2,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 383774720
+    },
+    {
+      "name": "gnome-shel:sh0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 368664576
+    },
+    {
+      "name": "gnome-s:disk$0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 368664576
+    },
+    {
+      "name": "KMS thread",
+      "process_count": 1,
+      "total_cpu_usage": 0.2532507,
+      "total_memory_usage": 368664576
+    },
+    {
+      "name": "ollama",
+      "process_count": 10,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 338124800
+    },
+    {
+      "name": "GpuWatchdog",
+      "process_count": 3,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 302706688
+    },
+    {
+      "name": "VizCompositorTh",
+      "process_count": 3,
+      "total_cpu_usage": 3.6059873,
+      "total_memory_usage": 302706688
+    },
+    {
+      "name": "SharedWorker th",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 238370816
+    },
+    {
+      "name": "iou-wrk-37857",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 233844736
+    },
+    {
+      "name": "pool-evolution-",
+      "process_count": 6,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 207843328
+    },
+    {
+      "name": "evolution-alarm",
+      "process_count": 4,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 203849728
+    },
+    {
+      "name": "gjs",
+      "process_count": 4,
+      "total_cpu_usage": 0.017009374,
+      "total_memory_usage": 184655872
+    },
+    {
+      "name": "gnome-terminal-",
+      "process_count": 2,
+      "total_cpu_usage": 2.5929847,
+      "total_memory_usage": 172384256
+    },
+    {
+      "name": "Systemd",
+      "process_count": 8,
+      "total_cpu_usage": 0.14741458,
+      "total_memory_usage": 126222336
+    },
+    {
+      "name": "tokio-rt-worker",
+      "process_count": 8,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 122159104
+    },
+    {
+      "name": "evolution-calen",
+      "process_count": 3,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 111685632
+    },
+    {
+      "name": "xdg-desktop-por",
+      "process_count": 5,
+      "total_cpu_usage": 0.009449653,
+      "total_memory_usage": 106590208
+    },
+    {
+      "name": "core-engine",
+      "process_count": 5,
+      "total_cpu_usage": 0.07181736,
+      "total_memory_usage": 105635840
+    },
+    {
+      "name": "antigra:disk$1",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 100429824
+    },
+    {
+      "name": "antigrav:gdrv0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0018899306,
+      "total_memory_usage": 100429824
+    },
+    {
+      "name": "antigr:traceq0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 100429824
+    },
+    {
+      "name": "antigravit:sh0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 100429824
+    },
+    {
+      "name": "antigra:disk$0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 100429824
+    },
+    {
+      "name": "antigravit:sh1",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 100429824
+    },
+    {
+      "name": "antigra:disk$2",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 100429824
+    },
+    {
+      "name": "snap-store",
+      "process_count": 1,
+      "total_cpu_usage": 0.0056697913,
+      "total_memory_usage": 99528704
+    },
+    {
+      "name": "Bluez D-Bus thr",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 98828288
+    },
+    {
+      "name": "nautilus:gdrv0",
+      "process_count": 2,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 96329728
+    },
+    {
+      "name": "nautilus",
+      "process_count": 2,
+      "total_cpu_usage": 0.0018899306,
+      "total_memory_usage": 96329728
+    },
+    {
+      "name": "nautil:traceq0",
+      "process_count": 2,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 96329728
+    },
+    {
+      "name": "log-close-serve",
+      "process_count": 1,
+      "total_cpu_usage": 0.03968854,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "Timesta.Monitor",
+      "process_count": 1,
+      "total_cpu_usage": 0.0113395825,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "FlowCon.fresher",
+      "process_count": 1,
+      "total_cpu_usage": 0.0056697913,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "checkpoint-clea",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "eviction-ser 4",
+      "process_count": 1,
+      "total_cpu_usage": 0.0056697913,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "tiered-server",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "Backgro.kSource",
+      "process_count": 1,
+      "total_cpu_usage": 0.013229513,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "eviction-ser 3",
+      "process_count": 1,
+      "total_cpu_usage": 0.0075597223,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "prefetch-ser 5",
+      "process_count": 1,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "JournalFlusher",
+      "process_count": 1,
+      "total_cpu_usage": 0.066147566,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "WTIdleS.Sweeper",
+      "process_count": 1,
+      "total_cpu_usage": 0.0018899306,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "ftdc",
+      "process_count": 1,
+      "total_cpu_usage": 0.8088903,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "log-wrlsn-serve",
+      "process_count": 1,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "prefetch-ser 3",
+      "process_count": 1,
+      "total_cpu_usage": 0.0018899306,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "tcmallocBg",
+      "process_count": 1,
+      "total_cpu_usage": 0.0056697913,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "prefetch-ser 7",
+      "process_count": 1,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "TenantM.ckerNet",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "Logical.Refresh",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "prefetch-ser 8",
+      "process_count": 1,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "Checkpointer",
+      "process_count": 1,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "listener",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "clientcursormon",
+      "process_count": 1,
+      "total_cpu_usage": 0.0018899306,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "TTLMonitor",
+      "process_count": 1,
+      "total_cpu_usage": 0.0018899306,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "eviction-ser 1",
+      "process_count": 1,
+      "total_cpu_usage": 0.0075597223,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "Logical.cheReap",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "Through.Monitor",
+      "process_count": 1,
+      "total_cpu_usage": 0.10394617,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "DeadlineMonitor",
+      "process_count": 1,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "Certifi.Monitor",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "SignalHandler",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "log-server",
+      "process_count": 1,
+      "total_cpu_usage": 0.017009374,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "abortEx.actions",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "prefetch-ser 6",
+      "process_count": 1,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "MongoDB",
+      "process_count": 1,
+      "total_cpu_usage": 1.1660872,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "sweep-server",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "compact-server",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "prefetch-ser 1",
+      "process_count": 1,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "prefetch-ser 2",
+      "process_count": 1,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "DiskSpa.Monitor",
+      "process_count": 1,
+      "total_cpu_usage": 0.015119445,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "Periodi.kRunner",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "OCSPMan.rHTTP-0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "prefetch-ser 4",
+      "process_count": 1,
+      "total_cpu_usage": 0.0018899306,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "eviction-ser 2",
+      "process_count": 1,
+      "total_cpu_usage": 0.0075597223,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "SessionKiller",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 95440896
+    },
+    {
+      "name": "dart:flutter_to",
+      "process_count": 1,
+      "total_cpu_usage": 0.20222257,
+      "total_memory_usage": 85458944
+    },
+    {
+      "name": "Terminal Shell",
+      "process_count": 9,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 81534976
+    },
+    {
+      "name": "update-notifier",
+      "process_count": 2,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 65495040
+    },
+    {
+      "name": "PostgreSQL",
+      "process_count": 6,
+      "total_cpu_usage": 0.0056697917,
+      "total_memory_usage": 62914560
+    },
+    {
+      "name": "dart",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 59822080
+    },
+    {
+      "name": "DartDev Runner",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 59822080
+    },
+    {
+      "name": "module-rt",
+      "process_count": 4,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 55525376
+    },
+    {
+      "name": "mutter-x11-fram",
+      "process_count": 2,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 55091200
+    },
+    {
+      "name": "nautilus:sh0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 48164864
+    },
+    {
+      "name": "nautilu:disk$0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 48164864
+    },
+    {
+      "name": "libusb_event",
+      "process_count": 2,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 43986944
+    },
+    {
+      "name": "evolution-addre",
+      "process_count": 2,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 43401216
+    },
+    {
+      "name": "proc",
+      "process_count": 2,
+      "total_cpu_usage": 0.009449652,
+      "total_memory_usage": 38739968
+    },
+    {
+      "name": "anydesk",
+      "process_count": 2,
+      "total_cpu_usage": 0.015119444,
+      "total_memory_usage": 38739968
+    },
+    {
+      "name": "fwupd",
+      "process_count": 1,
+      "total_cpu_usage": 0.0056697913,
+      "total_memory_usage": 38367232
+    },
+    {
+      "name": "GUsbEventThread",
+      "process_count": 1,
+      "total_cpu_usage": 0.0018899306,
+      "total_memory_usage": 38367232
+    },
+    {
+      "name": "evolution-sourc",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 35717120
+    },
+    {
+      "name": "gsd-xse:disk$0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 34385920
+    },
+    {
+      "name": "gsd-xsetti:sh0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 34385920
+    },
+    {
+      "name": "gsd-xsettings",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 34385920
+    },
+    {
+      "name": "gnome-shell-cal",
+      "process_count": 2,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 30220288
+    },
+    {
+      "name": "gnome-terminal.",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 28635136
+    },
+    {
+      "name": "mutter-:disk$0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 27545600
+    },
+    {
+      "name": "mutter-x:gdrv0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 27545600
+    },
+    {
+      "name": "mutter-x11:sh0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 27545600
+    },
+    {
+      "name": "mutter:traceq0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 27545600
+    },
+    {
+      "name": "pipewire-pulse",
+      "process_count": 1,
+      "total_cpu_usage": 0.06425764,
+      "total_memory_usage": 26402816
+    },
+    {
+      "name": "gnome-session-b",
+      "process_count": 2,
+      "total_cpu_usage": 0.0018899306,
+      "total_memory_usage": 24899584
+    },
+    {
+      "name": "ibus-extension-",
+      "process_count": 1,
+      "total_cpu_usage": 0.0075597223,
+      "total_memory_usage": 24825856
+    },
+    {
+      "name": "tracker-miner-f",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 22671360
+    },
+    {
+      "name": "SPARQL endpoint",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 22671360
+    },
+    {
+      "name": "Monitor thread",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 22671360
+    },
+    {
+      "name": "pool-tracker-mi",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 22671360
+    },
+    {
+      "name": "gnome-terminal",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 21753856
+    },
+    {
+      "name": "gsd-power",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 21061632
+    },
+    {
+      "name": "goa-daemon",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 20185088
+    },
+    {
+      "name": "gsd-media-keys",
+      "process_count": 1,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 20033536
+    },
+    {
+      "name": "wrk1",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 19410944
+    },
+    {
+      "name": "x11",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 19410944
+    },
+    {
+      "name": "ctrl",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 19410944
+    },
+    {
+      "name": "wrk0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 19410944
+    },
+    {
+      "name": "unattended-upgr",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 18960384
+    },
+    {
+      "name": "ibus-x11",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 18743296
+    },
+    {
+      "name": "gvfsd-fuse",
+      "process_count": 3,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 18444288
+    },
+    {
+      "name": "Xwayla:traceq0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 17821696
+    },
+    {
+      "name": "Xwayland",
+      "process_count": 1,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 17821696
+    },
+    {
+      "name": "Xwayland:gdrv0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 17821696
+    },
+    {
+      "name": "Xwaylan:disk$0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 17821696
+    },
+    {
+      "name": "Xwayland:sh0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 17821696
+    },
+    {
+      "name": "fuse mainloop",
+      "process_count": 3,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 17485824
+    },
+    {
+      "name": "NetworkManager",
+      "process_count": 1,
+      "total_cpu_usage": 0.017009374,
+      "total_memory_usage": 17108992
+    },
+    {
+      "name": "adb",
+      "process_count": 3,
+      "total_cpu_usage": 0.0075597223,
+      "total_memory_usage": 16859136
+    },
+    {
+      "name": "snapd-desktop-i",
+      "process_count": 2,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 16162816
+    },
+    {
+      "name": "gsd-wacom",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 15532032
+    },
+    {
+      "name": "dbus-daemon",
+      "process_count": 3,
+      "total_cpu_usage": 0.020789236,
+      "total_memory_usage": 15335424
+    },
+    {
+      "name": "pipewire",
+      "process_count": 2,
+      "total_cpu_usage": 0.066147566,
+      "total_memory_usage": 15278080
+    },
+    {
+      "name": "gsd-color",
+      "process_count": 1,
+      "total_cpu_usage": 0.0018899306,
+      "total_memory_usage": 15167488
+    },
+    {
+      "name": "gsd-keyboard",
+      "process_count": 1,
+      "total_cpu_usage": 0.0018899306,
+      "total_memory_usage": 15134720
+    },
+    {
+      "name": "[pango] fontcon",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 14262272
+    },
+    {
+      "name": "wireplumber",
+      "process_count": 1,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 13844480
+    },
+    {
+      "name": "cups-browsed",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 11956224
+    },
+    {
+      "name": "colord",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 11812864
+    },
+    {
+      "name": "cleanup",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 11657216
+    },
+    {
+      "name": "probing-thread",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 11657216
+    },
+    {
+      "name": "udisksd",
+      "process_count": 1,
+      "total_cpu_usage": 0.020789234,
+      "total_memory_usage": 11657216
+    },
+    {
+      "name": "polkitd",
+      "process_count": 1,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 11612160
+    },
+    {
+      "name": "gnome-remote-de",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 11149312
+    },
+    {
+      "name": "gvfs-afc-volume",
+      "process_count": 2,
+      "total_cpu_usage": 0.0075597223,
+      "total_memory_usage": 10928128
+    },
+    {
+      "name": "dart:dart_tooli",
+      "process_count": 1,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 10604544
+    },
+    {
+      "name": "gsd-printer",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 10575872
+    },
+    {
+      "name": "ModemManager",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 9764864
+    },
+    {
+      "name": "wpa_supplicant",
+      "process_count": 1,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 9592832
+    },
+    {
+      "name": "cli",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 9412608
+    },
+    {
+      "name": "gvfsd-recent",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 9297920
+    },
+    {
+      "name": "gsd-sharing",
+      "process_count": 1,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 9019392
+    },
+    {
+      "name": "gsd-print-notif",
+      "process_count": 1,
+      "total_cpu_usage": 0.0018899306,
+      "total_memory_usage": 8986624
+    },
+    {
+      "name": "gsd-datetime",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 8896512
+    },
+    {
+      "name": "timer",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 8871936
+    },
+    {
+      "name": "gnome-keyring-d",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 8871936
+    },
+    {
+      "name": "gvfs-udisks2-vo",
+      "process_count": 1,
+      "total_cpu_usage": 0.0056697913,
+      "total_memory_usage": 8724480
+    },
+    {
+      "name": "gdm-session-wor",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 8585216
+    },
+    {
+      "name": "ibus-daemon",
+      "process_count": 1,
+      "total_cpu_usage": 0.062367704,
+      "total_memory_usage": 8364032
+    },
+    {
+      "name": "gvfsd-trash",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 8032256
+    },
+    {
+      "name": "pool",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 8032256
+    },
+    {
+      "name": "cupsd",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 7897088
+    },
+    {
+      "name": "rtkit-daemon",
+      "process_count": 3,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 7802880
+    },
+    {
+      "name": "gvfsd-http",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 7708672
+    },
+    {
+      "name": "gdm3",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 7430144
+    },
+    {
+      "name": "gvfsd-network",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 7299072
+    },
+    {
+      "name": "gvfsd-dnssd",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 7237632
+    },
+    {
+      "name": "upowerd",
+      "process_count": 1,
+      "total_cpu_usage": 0.013229513,
+      "total_memory_usage": 7204864
+    },
+    {
+      "name": "gsd-housekeepin",
+      "process_count": 1,
+      "total_cpu_usage": 0.009449652,
+      "total_memory_usage": 7188480
+    },
+    {
+      "name": "gsd-sound",
+      "process_count": 1,
+      "total_cpu_usage": 0.0018899306,
+      "total_memory_usage": 6926336
+    },
+    {
+      "name": "gvfsd",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 6778880
+    },
+    {
+      "name": "gsd-disk-utilit",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 6737920
+    },
+    {
+      "name": "goa-identity-se",
+      "process_count": 1,
+      "total_cpu_usage": 0.0018899306,
+      "total_memory_usage": 6619136
+    },
+    {
+      "name": "power-profiles-",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 6565888
+    },
+    {
+      "name": "ibus-engine-sim",
+      "process_count": 1,
+      "total_cpu_usage": 0.018899305,
+      "total_memory_usage": 6537216
+    },
+    {
+      "name": "accounts-daemon",
+      "process_count": 1,
+      "total_cpu_usage": 0.0056697913,
+      "total_memory_usage": 6492160
+    },
+    {
+      "name": "at-spi-bus-laun",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 6443008
+    },
+    {
+      "name": "gvfs-fuse-sub",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 6148096
+    },
+    {
+      "name": "gsd-smartcard",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 6049792
+    },
+    {
+      "name": "gvfs-goa-volume",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 6012928
+    },
+    {
+      "name": "at-spi2-registr",
+      "process_count": 1,
+      "total_cpu_usage": 0.0018899306,
+      "total_memory_usage": 6004736
+    },
+    {
+      "name": "in:imuxsock",
+      "process_count": 1,
+      "total_cpu_usage": 0.0075597223,
+      "total_memory_usage": 5873664
+    },
+    {
+      "name": "rsyslogd",
+      "process_count": 1,
+      "total_cpu_usage": 0.013229513,
+      "total_memory_usage": 5873664
+    },
+    {
+      "name": "rs:main Q:Reg",
+      "process_count": 1,
+      "total_cpu_usage": 0.0075597223,
+      "total_memory_usage": 5873664
+    },
+    {
+      "name": "in:imklog",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 5873664
+    },
+    {
+      "name": "xdg-document-po",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 5828608
+    },
+    {
+      "name": "ibus-portal",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 5750784
+    },
+    {
+      "name": "gvfs-gphoto2-vo",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 5685248
+    },
+    {
+      "name": "ibus-dconf",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 5656576
+    },
+    {
+      "name": "client_socket_t",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 5619712
+    },
+    {
+      "name": "libusb",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 5619712
+    },
+    {
+      "name": "gvfs-mtp-volume",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 5529600
+    },
+    {
+      "name": "gsd-a11y-settin",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 5500928
+    },
+    {
+      "name": "switcheroo-cont",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 5459968
+    },
+    {
+      "name": "gsd-rfkill",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 5455872
+    },
+    {
+      "name": "ssh-agent",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 5365760
+    },
+    {
+      "name": "gsd-screensaver",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 5353472
+    },
+    {
+      "name": "sd-resolve",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 5308416
+    },
+    {
+      "name": "dconf-service",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 5115904
+    },
+    {
+      "name": "gdm-wayland-ses",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 4972544
+    },
+    {
+      "name": "xdg-permission-",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 4956160
+    },
+    {
+      "name": "bluetoothd",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 4956160
+    },
+    {
+      "name": "gvfsd-metadata",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 4943872
+    },
+    {
+      "name": "avahi-daemon",
+      "process_count": 2,
+      "total_cpu_usage": 0.0056697913,
+      "total_memory_usage": 4521984
+    },
+    {
+      "name": "gcr-ssh-agent",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 3493888
+    },
+    {
+      "name": "kerneloops",
+      "process_count": 2,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 3469312
+    },
+    {
+      "name": "gnome-session-c",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 3239936
+    },
+    {
+      "name": "(sd-pam)",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 3211264
+    },
+    {
+      "name": "cat",
+      "process_count": 2,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 2760704
+    },
+    {
+      "name": "cron",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 2330624
+    },
+    {
+      "name": "fusermount3",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 1425408
+    },
+    {
+      "name": "virtiofsd-backe",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 724992
+    },
+    {
+      "name": "vring_worker",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 724992
+    },
+    {
+      "name": "virtiofsd",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 724992
+    },
+    {
+      "name": "ksoftirqd/3",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "khugepaged",
+      "process_count": 1,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kauditd",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "migration/0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "migration/1",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/1:0H-events_highpri",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-kstrp",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-blkcg_punt_bio",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "rcu_tasks_trace_kthread",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-sync_wq",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "ksoftirqd/0",
+      "process_count": 1,
+      "total_cpu_usage": 0.051028125,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-kvfree_rcu_reclaim",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "idle_inject/1",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "rcu_exp_gp_kthread_worker",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-scsi_tmf_3",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "idle_inject/2",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-ipv6_addrconf",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/0:2H-i915_cleanup",
+      "process_count": 1,
+      "total_cpu_usage": 0.0113395825,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "idle_inject/0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-netns",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "jbd2/sda1-8",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/3:0H-events_highpri",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/1:1H-i915_cleanup",
+      "process_count": 1,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "watchdogd",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "irq/9-acpi",
+      "process_count": 1,
+      "total_cpu_usage": 0.0037798611,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "scsi_eh_2",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kvm-pit/3506",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-ext4-rsv-conversion",
+      "process_count": 2,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "khungtaskd",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "migration/2",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "jbd2/sda3-8",
+      "process_count": 1,
+      "total_cpu_usage": 0.0113395825,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/2:0-events",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-slub_flushwq",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "scsi_eh_3",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/1:1-events",
+      "process_count": 1,
+      "total_cpu_usage": 0.03023889,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/2:1H-kblockd",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "rcu_exp_par_gp_kthread_worker/0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-md",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-ata_sff",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-rcu_gp",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/3:1-events",
+      "process_count": 1,
+      "total_cpu_usage": 0.028348956,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-kthrotld",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "cpuhp/2",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/3:1H-i915_cleanup",
+      "process_count": 1,
+      "total_cpu_usage": 0.0056697913,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "cpuhp/3",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "irq/30-DLLC6AE:00",
+      "process_count": 1,
+      "total_cpu_usage": 0.17576353,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-devfreq_wq",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-tpm_dev_wq",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/0:1-events",
+      "process_count": 1,
+      "total_cpu_usage": 0.09071666,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "card1-crtc0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-acpi_thermal_pm",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "rcu_tasks_rude_kthread",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-md_bitmap",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/u16:2-kvfree_rcu_reclaim",
+      "process_count": 1,
+      "total_cpu_usage": 0.026459025,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-mm_percpu_wq",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/1:0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/0:0H-events_highpri",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "ksmd",
+      "process_count": 1,
+      "total_cpu_usage": 0.10772604,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "pool_workqueue_release",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "rcu_preempt",
+      "process_count": 1,
+      "total_cpu_usage": 0.03779861,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kdevtmpfs",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "scsi_eh_0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/2:2H-i915_cleanup",
+      "process_count": 1,
+      "total_cpu_usage": 0.0056697913,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "migration/3",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "card1-crtc2",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-kblockd",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "idle_inject/3",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/u16:37-events_unbound",
+      "process_count": 1,
+      "total_cpu_usage": 0.015119445,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/0:3",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-charger_manager",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kthreadd",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/2:2-events",
+      "process_count": 1,
+      "total_cpu_usage": 0.034018748,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "ksoftirqd/2",
+      "process_count": 1,
+      "total_cpu_usage": 0.0018899306,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-inet_frag_wq",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-edac-poller",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "rcu_tasks_kthread",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "psimon",
+      "process_count": 2,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/u17:2-i915_flip",
+      "process_count": 1,
+      "total_cpu_usage": 0.08126701,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "cpuhp/0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/3:0-cgroup_destroy",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-mld",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "cpuhp/1",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "oom_reaper",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "card1-crtc1",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "ksoftirqd/1",
+      "process_count": 1,
+      "total_cpu_usage": 0.0018899306,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-writeback",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kcompactd0",
+      "process_count": 1,
+      "total_cpu_usage": 0.28915936,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/u17:0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kswapd0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "ecryptfs-kthread",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/u16:0-events_unbound",
+      "process_count": 1,
+      "total_cpu_usage": 0.018899305,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-scsi_tmf_1",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-scsi_tmf_0",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "irq/53-iwlwifi",
+      "process_count": 1,
+      "total_cpu_usage": 0.0113395825,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "scsi_eh_1",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-scsi_tmf_2",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/u17:1-rb_allocator",
+      "process_count": 1,
+      "total_cpu_usage": 0.0018899306,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/1:3-events",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-kmemstick",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-kintegrityd",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/u16:4-events_unbound",
+      "process_count": 1,
+      "total_cpu_usage": 0.015119445,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-cfg80211",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "krfcommd",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "kworker/R-ttm",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    },
+    {
+      "name": "irq/52-mei_me",
+      "process_count": 1,
+      "total_cpu_usage": 0.0,
+      "total_memory_usage": 0
+    }
+  ],
+  "recent_events": []
+}
