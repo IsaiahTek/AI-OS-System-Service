@@ -1,0 +1,16 @@
+# Compiled output
+/target/
+
+# Rust backups and debug files
+**/*.rs.bk
+*.pdb
+
+# Local test outputs
+/test-output/
+
+# OS/IDE specific
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo

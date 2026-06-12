@@ -1,1 +1,0 @@
-/home/isaiah/devspace/Systems/AI\ OS\ System\ Service/target/debug/libos_adapter_linux.rlib: /home/isaiah/devspace/Systems/AI\ OS\ System\ Service/crates/os-adapter/linux/src/lib.rs /home/isaiah/devspace/Systems/AI\ OS\ System\ Service/crates/shared-types/src/lib.rs

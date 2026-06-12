@@ -1,1 +1,0 @@
-{"rustc":5391851738765093524,"features":"","declared_features":"","target":0,"profile":0,"path":0,"deps":[[17324713328073913943,"build_script_build",false,15824263380871968786]],"local":[{"RerunIfChanged":{"output":"debug/build/ipc-675b5d3bd4dede2d/output","paths":["proto/agent.proto","proto"]}}],"rustflags":[],"config":0,"compile_kind":0}
