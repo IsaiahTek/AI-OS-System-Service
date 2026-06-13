@@ -32,6 +32,9 @@ enum Commands {
         #[command(subcommand)]
         action: ToolCommands,
     },
+    Intent {
+        text: String,
+    },
 }
 
 #[derive(Subcommand)]
@@ -77,6 +80,21 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Ok(());
     }
 
+    if let Commands::Intent { text } = &cli.command {
+        let request = tonic::Request::new(ipc::agent::IntentRequest {
+            intent_name: text.clone(),
+            parameters_json: "{}".to_string(),
+        });
+        let response = client.send_intent(request).await?;
+        let inner = response.into_inner();
+        if inner.success {
+            println!("Intent Processed Successfully:\n{}", inner.result_json);
+        } else {
+            eprintln!("Intent Processing Failed:\n{}", inner.result_json);
+        }
+        return Ok(());
+    }
+
     let request = tonic::Request::new(HealthSnapshotRequest {});
     let response = client.get_health_snapshot(request).await?;
     let snapshot_json = response.into_inner().snapshot_json;
@@ -86,6 +104,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     match &cli.command {
         Commands::Status => {}
         Commands::Tool { .. } => {}
+        Commands::Intent { .. } => {}
         Commands::System => {
             let sys = snapshot.system_info;
             println!("Hostname       : {}", sys.hostname);

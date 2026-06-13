@@ -58,3 +58,13 @@ These commands test the newly added sandboxed tool environment. We pass a JSON p
   ```
 
 > **Note:** If you try to run an unsupported tool or action, the `SecurityContext` sandbox and parser will intercept it and return an explicit execution failure!
+
+### 3. Test the AI Orchestration Layer (Phase 4 Features)
+These commands interact with the new `ai-orchestrator` crate, allowing you to control the daemon via natural language intents. Ensure you have an instance of [Ollama](https://ollama.com/) running locally with the `llama3.1:latest` model pulled (`ollama run llama3.1:latest`).
+
+- **Natural Language Intent Parsing & Execution**
+  The daemon will use the `IntentEngine` to parse your text, and the `DecisionEngine` to invoke the correct tool automatically.
+  ```bash
+  cargo run -p cli -- intent "Analyze the system memory and optimize it."
+  cargo run -p cli -- intent "Show me the files in the current directory."
+  ```

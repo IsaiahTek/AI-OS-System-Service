@@ -21,6 +21,7 @@ use tool_runtime::tools::{
     network_monitor::NetworkMonitorTool,
     memory_optimizer::MemoryOptimizerTool,
 };
+use ai_orchestrator::{Orchestrator, OllamaProvider};
 
 #[cfg(target_os = "linux")]
 use os_adapter_linux::LinuxAdapter as CurrentAdapter;
@@ -39,6 +40,7 @@ pub struct DaemonAgent {
     adapter: Arc<dyn OsAdapter>,
     tool_registry: Arc<ToolRegistry>,
     context: SecurityContext, // Temporarily hold admin context for testing
+    orchestrator: Arc<Orchestrator>,
 }
 
 impl DaemonAgent {
@@ -50,11 +52,17 @@ impl DaemonAgent {
         registry.register(Box::new(NetworkMonitorTool), vec![Permission::ReadNetwork]);
         registry.register(Box::new(MemoryOptimizerTool), vec![Permission::OptimizeMemory]);
 
+        let registry_arc = Arc::new(registry);
+        
+        let provider = Arc::new(OllamaProvider::new("http://localhost:11434", "llama3.1:latest"));
+        let orchestrator = Arc::new(Orchestrator::new(provider, registry_arc.clone()));
+
         Self {
             start_time: Some(SystemTime::now()),
             adapter: Arc::new(CurrentAdapter::new()),
-            tool_registry: Arc::new(registry),
+            tool_registry: registry_arc,
             context: SecurityContext::admin(),
+            orchestrator,
         }
     }
 }
@@ -88,12 +96,22 @@ impl AgentService for DaemonAgent {
         request: Request<IntentRequest>,
     ) -> Result<Response<IntentResponse>, Status> {
         let req = request.into_inner();
-        info!("Received intent: {}", req.intent_name);
+        info!("Received intent text: {}", req.intent_name);
         
-        Ok(Response::new(IntentResponse {
-            success: true,
-            result_json: "{}".to_string(),
-        }))
+        match self.orchestrator.process_signal(&req.intent_name, &self.context).await {
+            Ok(result) => {
+                Ok(Response::new(IntentResponse {
+                    success: true,
+                    result_json: result.to_string(),
+                }))
+            }
+            Err(e) => {
+                Ok(Response::new(IntentResponse {
+                    success: false,
+                    result_json: format!("{{\"error\": \"{}\"}}", e),
+                }))
+            }
+        }
     }
 
     async fn get_health_snapshot(
