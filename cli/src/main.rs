@@ -1,5 +1,8 @@
 use ipc::agent::agent_service_client::AgentServiceClient;
-use ipc::agent::{StatusRequest, HealthSnapshotRequest, ExecuteToolRequest};
+use ipc::agent::{
+    StatusRequest, HealthSnapshotRequest, ExecuteToolRequest,
+    QueryMemoryRequest, MemorySummaryRequest
+};
 use clap::{Parser, Subcommand};
 use shared_types::HealthSnapshot;
 
@@ -34,6 +37,15 @@ enum Commands {
     },
     Intent {
         text: String,
+    },
+    MemorySearch {
+        query: String,
+        #[arg(long, default_value = "10")]
+        limit: i32,
+    },
+    MemorySummary,
+    Approve {
+        action_id: String,
     },
 }
 
@@ -95,6 +107,42 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Ok(());
     }
 
+    if let Commands::MemorySearch { query, limit } = &cli.command {
+        let request = tonic::Request::new(QueryMemoryRequest {
+            query: query.clone(),
+            limit: *limit,
+        });
+        let response = client.query_memory(request).await?;
+        let inner = response.into_inner();
+        println!("--- Memory Search Results ---");
+        for r in inner.results {
+            println!("[{}] (ID: {}): {}", r.doc_type, r.doc_id, r.content);
+        }
+        return Ok(());
+    }
+
+    if let Commands::MemorySummary = &cli.command {
+        let request = tonic::Request::new(MemorySummaryRequest {});
+        let response = client.get_memory_summary(request).await?;
+        let inner = response.into_inner();
+        println!("{}", inner.summary);
+        return Ok(());
+    }
+
+    if let Commands::Approve { action_id } = &cli.command {
+        let request = tonic::Request::new(ipc::agent::ApproveActionRequest {
+            action_id: action_id.clone(),
+        });
+        let response = client.approve_action(request).await?;
+        let inner = response.into_inner();
+        if inner.success {
+            println!("Approval Successful: {}", inner.message);
+        } else {
+            eprintln!("Approval Failed: {}", inner.message);
+        }
+        return Ok(());
+    }
+
     let request = tonic::Request::new(HealthSnapshotRequest {});
     let response = client.get_health_snapshot(request).await?;
     let snapshot_json = response.into_inner().snapshot_json;
@@ -105,6 +153,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         Commands::Status => {}
         Commands::Tool { .. } => {}
         Commands::Intent { .. } => {}
+        Commands::MemorySearch { .. } => {}
+        Commands::MemorySummary => {}
+        Commands::Approve { .. } => {}
         Commands::System => {
             let sys = snapshot.system_info;
             println!("Hostname       : {}", sys.hostname);

@@ -8,6 +8,7 @@ use std::collections::HashMap;
 pub struct SecureToolWrapper {
     inner: Box<dyn Tool>,
     required_permissions: Vec<Permission>,
+    requires_approval: bool,
 }
 
 #[async_trait]
@@ -36,13 +37,14 @@ impl ToolRegistry {
         }
     }
 
-    pub fn register(&mut self, tool: Box<dyn Tool>, required_permissions: Vec<Permission>) {
+    pub fn register(&mut self, tool: Box<dyn Tool>, required_permissions: Vec<Permission>, requires_approval: bool) {
         let name = tool.name().to_string();
         self.tools.insert(
             name,
             SecureToolWrapper {
                 inner: tool,
                 required_permissions,
+                requires_approval,
             },
         );
     }
@@ -61,6 +63,9 @@ impl ToolRegistry {
                         perm
                     ));
                 }
+            }
+            if wrapper.requires_approval && !context.has_permission(&Permission::ApproveActions) {
+                return Err(anyhow::anyhow!("ApprovalRequired: Tool {} requires explicit user approval.", name));
             }
             wrapper.inner.execute(params).await
         } else {

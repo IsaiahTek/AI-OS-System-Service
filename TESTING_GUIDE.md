@@ -68,3 +68,41 @@ These commands interact with the new `ai-orchestrator` crate, allowing you to co
   cargo run -p cli -- intent "Analyze the system memory and optimize it."
   cargo run -p cli -- intent "Show me the files in the current directory."
   ```
+
+### 4. Test the Persistent Memory System (Phase 5 Features)
+These commands interact with the new SQLite-backed memory store, which logs system metrics and tracks successful and failed intents with full-text semantic search capabilities.
+
+- **Query System Memory Summary**
+  Generates a high-level summary of recent OS resource snapshots and recent intent executions.
+  ```bash
+  cargo run -p cli -- memory-summary
+  ```
+
+- **Search Memory (FTS5 Semantic Keyword Search)**
+  Search the memory store for any keywords related to past events, executed intents, or system statuses.
+  ```bash
+  cargo run -p cli -- memory-search "optimize"
+  cargo run -p cli -- memory-search "files"
+  ```
+
+### 5. Test the Security & Anomaly Detection System (Phase 6 Features)
+These commands test the new anomaly detection background loop and the user approval workflow for sensitive tools.
+
+- **Trigger an Anomaly Alert (Simulated or Real)**
+  The background anomaly loop runs automatically. If you spike your CPU usage (e.g. `stress --cpu 4`) or run the daemon during high load, the daemon will automatically flag the `DeviceState` as `Suspicious` and log a high-severity Audit Event. You can check the logs using the memory search:
+  ```bash
+  cargo run -p cli -- memory-search "Anomaly"
+  ```
+
+- **Approve a Pending Action**
+  (Note: Currently, intents don't automatically pause for CLI input mid-execution, but the approval RPC is exposed). To simulate the approval flow manually via the CLI, you can approve a mock action ID and verify it logs properly in the audit system:
+  ```bash
+  cargo run -p cli -- approve 12345
+  cargo run -p cli -- memory-search "Approval"
+  ```
+
+- **Test Anti-Theft Tools**
+  The new anti-theft tools (`lock_device`, `alert_user`, `track_location`) have been added to the registry. You can execute them directly (e.g., the alert tool):
+  ```bash
+  cargo run -p cli -- tool execute alert_user '{"message": "THIS IS A TEST ALERT"}'
+  ```

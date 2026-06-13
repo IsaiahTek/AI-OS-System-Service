@@ -15,7 +15,7 @@ impl DecisionEngine {
         Self { provider, registry }
     }
 
-    pub async fn execute_intent(&self, intent: &Intent, context: &SecurityContext) -> Result<Value> {
+    pub async fn execute_intent(&self, intent: &Intent, context: &SecurityContext) -> Result<(String, Value)> {
         let prompt = format!(
             "You are a system decision engine. Based on the intent, decide which tool to execute.\n\
             \n\
@@ -76,7 +76,7 @@ impl DecisionEngine {
 
         tracing::info!("DecisionEngine: executing tool '{}' with params {:?}", tool_name, params_map);
 
-        // Execute the chosen tool via the registry
-        self.registry.execute_tool(&tool_name, &params_map, context).await
+        let result = self.registry.execute_tool(&tool_name, &params_map, context).await?;
+        Ok((tool_name, result))
     }
 }

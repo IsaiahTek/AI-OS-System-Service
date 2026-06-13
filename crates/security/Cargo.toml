@@ -5,3 +5,5 @@ edition = "2021"
 
 [dependencies]
 serde.workspace = true
+shared-types = { path = "../shared-types" }
+anyhow = { workspace = true }

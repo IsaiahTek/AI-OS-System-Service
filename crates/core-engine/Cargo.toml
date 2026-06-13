@@ -15,6 +15,7 @@ shared-types = { path = "../shared-types" }
 security = { path = "../security" }
 tool-runtime = { path = "../tool-runtime" }
 ai-orchestrator = { path = "../ai-orchestrator" }
+memory = { path = "../memory" }
 serde_json.workspace = true
 
 [target.'cfg(target_os = "linux")'.dependencies]

@@ -7,6 +7,9 @@ service AgentService {
   rpc SendIntent (IntentRequest) returns (IntentResponse);
   rpc GetHealthSnapshot (HealthSnapshotRequest) returns (HealthSnapshotResponse);
   rpc ExecuteTool (ExecuteToolRequest) returns (ExecuteToolResponse);
+  rpc QueryMemory (QueryMemoryRequest) returns (QueryMemoryResponse);
+  rpc GetMemorySummary (MemorySummaryRequest) returns (MemorySummaryResponse);
+  rpc ApproveAction (ApproveActionRequest) returns (ApproveActionResponse);
 }
 
 message StatusRequest {}
@@ -42,4 +45,34 @@ message ExecuteToolResponse {
   bool success = 1;
   string result_json = 2;
   string error_message = 3;
+}
+
+message QueryMemoryRequest {
+  string query = 1;
+  int32 limit = 2;
+}
+
+message QueryMemoryResponse {
+  repeated MemoryResult results = 1;
+}
+
+message MemoryResult {
+  string doc_id = 1;
+  string doc_type = 2;
+  string content = 3;
+}
+
+message MemorySummaryRequest {}
+
+message MemorySummaryResponse {
+  string summary = 1;
+}
+
+message ApproveActionRequest {
+  string action_id = 1;
+}
+
+message ApproveActionResponse {
+  bool success = 1;
+  string message = 2;
 }

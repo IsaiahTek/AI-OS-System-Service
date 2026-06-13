@@ -2,8 +2,10 @@ pub mod intelligence;
 
 use ipc::agent::agent_service_server::{AgentService, AgentServiceServer};
 use ipc::agent::{
-    IntentRequest, IntentResponse, StatusRequest, StatusResponse, 
-    HealthSnapshotRequest, HealthSnapshotResponse, ExecuteToolRequest, ExecuteToolResponse
+    IntentRequest, IntentResponse, StatusRequest, StatusResponse,
+    HealthSnapshotRequest, HealthSnapshotResponse, ExecuteToolRequest, ExecuteToolResponse,
+    QueryMemoryRequest, QueryMemoryResponse, MemorySummaryRequest, MemorySummaryResponse,
+    MemoryResult,
 };
 use tonic::{transport::Server, Request, Response, Status};
 use tracing::{info, Level};
@@ -13,6 +15,7 @@ use shared_types::{OsAdapter, HealthSnapshot};
 use std::sync::Arc;
 
 use security::{Permission, SecurityContext};
+use security::anomaly::AnomalyDetector;
 use tool_runtime::ToolRegistry;
 use tool_runtime::tools::{
     system_monitor::SystemMonitorTool,
@@ -20,8 +23,10 @@ use tool_runtime::tools::{
     file_system::FileSystemTool,
     network_monitor::NetworkMonitorTool,
     memory_optimizer::MemoryOptimizerTool,
+    anti_theft::{LockDeviceTool, AlertTool, TrackLocationTool},
 };
 use ai_orchestrator::{Orchestrator, OllamaProvider};
+use memory::MemoryStore;
 
 #[cfg(target_os = "linux")]
 use os_adapter_linux::LinuxAdapter as CurrentAdapter;
@@ -39,30 +44,87 @@ pub struct DaemonAgent {
     start_time: Option<SystemTime>,
     adapter: Arc<dyn OsAdapter>,
     tool_registry: Arc<ToolRegistry>,
-    context: SecurityContext, // Temporarily hold admin context for testing
+    context: SecurityContext,
     orchestrator: Arc<Orchestrator>,
+    memory: Arc<MemoryStore>,
 }
 
 impl DaemonAgent {
     pub fn new() -> Self {
         let mut registry = ToolRegistry::new();
-        registry.register(Box::new(SystemMonitorTool), vec![Permission::ReadSystem]);
-        registry.register(Box::new(ProcessManagerTool), vec![Permission::KillProcess]);
-        registry.register(Box::new(FileSystemTool), vec![Permission::ReadFile]);
-        registry.register(Box::new(NetworkMonitorTool), vec![Permission::ReadNetwork]);
-        registry.register(Box::new(MemoryOptimizerTool), vec![Permission::OptimizeMemory]);
+        registry.register(Box::new(SystemMonitorTool), vec![Permission::ReadSystem], false);
+        registry.register(Box::new(ProcessManagerTool), vec![Permission::KillProcess], true); // process manager is sensitive
+        registry.register(Box::new(FileSystemTool), vec![Permission::ReadFile], false);
+        registry.register(Box::new(NetworkMonitorTool), vec![Permission::ReadNetwork], false);
+        registry.register(Box::new(MemoryOptimizerTool), vec![Permission::OptimizeMemory], false);
+        
+        registry.register(Box::new(LockDeviceTool), vec![Permission::LockDevice], true); // requires approval
+        registry.register(Box::new(AlertTool), vec![Permission::IssueAlert], false); // alert does not require approval
+        registry.register(Box::new(TrackLocationTool), vec![Permission::TrackDevice], true); // requires approval
 
         let registry_arc = Arc::new(registry);
-        
+
         let provider = Arc::new(OllamaProvider::new("http://localhost:11434", "llama3.1:latest"));
         let orchestrator = Arc::new(Orchestrator::new(provider, registry_arc.clone()));
 
+        let home = std::env::var("HOME")
+            .unwrap_or_else(|_| std::env::var("USERPROFILE").unwrap_or_else(|_| ".".to_string()));
+        let memory_path = std::path::PathBuf::from(home)
+            .join(".local")
+            .join("share")
+            .join("ai-os-agent");
+        std::fs::create_dir_all(&memory_path).ok();
+        let memory = MemoryStore::open(&memory_path.join("memory.db"))
+            .unwrap_or_else(|e| {
+                tracing::warn!("Failed to open memory DB, falling back to in-memory: {}", e);
+                MemoryStore::open_in_memory().unwrap()
+            });
+
+        let adapter_arc: Arc<dyn OsAdapter> = Arc::new(CurrentAdapter::new());
+        let memory_arc = Arc::new(memory);
+
+        let adapter_clone = adapter_arc.clone();
+        let memory_clone = memory_arc.clone();
+        let detector = Arc::new(AnomalyDetector::new());
+
+        tokio::spawn(async move {
+            let mut interval = tokio::time::interval(std::time::Duration::from_secs(10));
+            loop {
+                interval.tick().await;
+                if let Ok(system_info) = adapter_clone.system_info().await {
+                    if let Ok(cpu_info) = adapter_clone.cpu_info().await {
+                        if let Ok(memory_info) = adapter_clone.memory_info().await {
+                            let snapshot = HealthSnapshot {
+                                system_info,
+                                cpu_info,
+                                memory_info,
+                                disks: vec![],
+                                network_interfaces: vec![],
+                                battery_info: None,
+                                top_processes: vec![],
+                                top_applications: vec![],
+                                recent_events: vec![],
+                            };
+                            if let Some(new_state) = detector.evaluate_snapshot(&snapshot) {
+                                memory_clone.log_audit_event(
+                                    "AnomalyDetected", 
+                                    &format!("State escalated to {:?}", new_state), 
+                                    "High"
+                                ).ok();
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
         Self {
             start_time: Some(SystemTime::now()),
-            adapter: Arc::new(CurrentAdapter::new()),
+            adapter: adapter_arc,
             tool_registry: registry_arc,
             context: SecurityContext::admin(),
             orchestrator,
+            memory: memory_arc,
         }
     }
 }
@@ -97,15 +159,25 @@ impl AgentService for DaemonAgent {
     ) -> Result<Response<IntentResponse>, Status> {
         let req = request.into_inner();
         info!("Received intent text: {}", req.intent_name);
-        
+
         match self.orchestrator.process_signal(&req.intent_name, &self.context).await {
-            Ok(result) => {
+            Ok((intent_name, tool_used, result)) => {
+                let result_str = result.to_string();
+                // Record successful user action in memory
+                self.memory.record_action(
+                    &req.intent_name,
+                    &intent_name,
+                    Some(&tool_used),
+                    Some(&result_str),
+                    true,
+                ).ok();
                 Ok(Response::new(IntentResponse {
                     success: true,
-                    result_json: result.to_string(),
+                    result_json: result_str,
                 }))
             }
             Err(e) => {
+                self.memory.record_action(&req.intent_name, "unknown", None, None, false).ok();
                 Ok(Response::new(IntentResponse {
                     success: false,
                     result_json: format!("{{\"error\": \"{}\"}}", e),
@@ -147,6 +219,9 @@ impl AgentService for DaemonAgent {
             recent_events: vec![],
         };
 
+        // Record snapshot into persistent memory
+        self.memory.record_snapshot(&snapshot.cpu_info, &snapshot.memory_info, &snapshot.top_applications).ok();
+
         let snapshot_json = serde_json::to_string(&snapshot).map_err(|e| Status::internal(e.to_string()))?;
 
         Ok(Response::new(HealthSnapshotResponse {
@@ -180,6 +255,52 @@ impl AgentService for DaemonAgent {
                 }))
             }
         }
+    }
+
+    async fn query_memory(
+        &self,
+        request: Request<QueryMemoryRequest>,
+    ) -> Result<Response<QueryMemoryResponse>, Status> {
+        let req = request.into_inner();
+        let limit = if req.limit <= 0 { 10 } else { req.limit as usize };
+        match self.memory.search(&req.query, limit) {
+            Ok(results) => {
+                let proto_results = results.into_iter().map(|(doc_id, doc_type, content)| MemoryResult {
+                    doc_id,
+                    doc_type,
+                    content,
+                }).collect();
+                Ok(Response::new(QueryMemoryResponse { results: proto_results }))
+            }
+            Err(e) => Err(Status::internal(e.to_string())),
+        }
+    }
+
+    async fn get_memory_summary(
+        &self,
+        _request: Request<MemorySummaryRequest>,
+    ) -> Result<Response<MemorySummaryResponse>, Status> {
+        match self.memory.summarise() {
+            Ok(summary) => Ok(Response::new(MemorySummaryResponse { summary })),
+            Err(e) => Err(Status::internal(e.to_string())),
+        }
+    }
+
+    async fn approve_action(
+        &self,
+        request: Request<ipc::agent::ApproveActionRequest>,
+    ) -> Result<Response<ipc::agent::ApproveActionResponse>, Status> {
+        // Simple stub for approval system.
+        // In reality, this would transition a pending intent in the memory store and execute it.
+        let req = request.into_inner();
+        info!("Approved action ID: {}", req.action_id);
+        
+        self.memory.log_audit_event("Approval", &format!("Action {} approved", req.action_id), "High").ok();
+
+        Ok(Response::new(ipc::agent::ApproveActionResponse {
+            success: true,
+            message: format!("Action {} approved.", req.action_id),
+        }))
     }
 }
 

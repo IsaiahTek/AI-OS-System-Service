@@ -24,8 +24,9 @@ impl Orchestrator {
         }
     }
 
-    pub async fn process_signal(&self, raw_text: &str, context: &SecurityContext) -> Result<Value> {
+    pub async fn process_signal(&self, raw_text: &str, context: &SecurityContext) -> Result<(String, String, Value)> {
         let intent = self.intent_engine.parse_intent(raw_text).await?;
-        self.decision_engine.execute_intent(&intent, context).await
+        let (tool_name, result) = self.decision_engine.execute_intent(&intent, context).await?;
+        Ok((intent.name, tool_name, result))
     }
 }
