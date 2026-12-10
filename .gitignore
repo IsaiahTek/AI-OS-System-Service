@@ -7,6 +7,7 @@
 
 # Local test outputs
 /test-output/
+AI-OS-System-Service.txt
 
 # OS/IDE specific
 .DS_Store

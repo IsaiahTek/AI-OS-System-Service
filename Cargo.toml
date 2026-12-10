@@ -16,6 +16,9 @@ members = [
     "api"
 ]
 
+[workspace.package]
+license = "MIT"
+
 [workspace.dependencies]
 tokio = { version = "1.37", features = ["full"] }
 tonic = "0.11"

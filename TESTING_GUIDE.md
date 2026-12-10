@@ -1,6 +1,6 @@
 # AI OS Agent - Testing & Usage Guide
 
-Right now, the system service acts as a powerful, platform-independent **System Observability and Action Platform**. It exposes a suite of commands through the `cli` crate that communicate with the `core-engine` daemon over gRPC.
+Right now, the system service acts as a **System Observability and Action Platform** (tested on Linux; Windows and macOS use experimental `sysinfo`-based adapters without CI verification yet, and Android is currently an unimplemented stub). It exposes a suite of commands through the `cli` crate that communicate with the `core-engine` daemon over gRPC.
 
 To test all the features, you'll need two terminal windows:
 
@@ -20,8 +20,8 @@ These commands pull rich, normalized metrics from your operating system without 
 - `cargo run -p cli -- cpu` (CPU specs and current usage)
 - `cargo run -p cli -- memory` (RAM and Swap stats)
 - `cargo run -p cli -- disks` (Mounted drives and usage)
-- `cargo run -p cli -- network` (Interfaces, MAC addresses, Rx/Tx bytes)
-- `cargo run -p cli -- battery` (Battery percentage and charging status)
+- `cargo run -p cli -- network` (Interfaces, MAC addresses, Rx/Tx bytes; IP address fields are currently empty)
+- `cargo run -p cli -- battery` (Currently returns `None` — battery telemetry is not yet implemented)
 - `cargo run -p cli -- processes` (Aggregated list of processes with human-friendly display names)
 - `cargo run -p cli -- top` (Top memory consumers)
 - `cargo run -p cli -- applications` (Processes logically grouped into applications)
@@ -30,11 +30,11 @@ These commands pull rich, normalized metrics from your operating system without 
 ### 2. Test the Tool/Plugin System (Phase 3 Features)
 These commands test the newly added sandboxed tool environment. We pass a JSON payload as the second argument to define the tool's parameters.
 
-- **System Monitor Tool**
+- **System Monitor Tool** *(placeholder implementation)*
   ```bash
   cargo run -p cli -- tool execute system_monitor '{}'
   ```
-- **Network Monitor Tool**
+- **Network Monitor Tool** *(placeholder implementation)*
   ```bash
   cargo run -p cli -- tool execute network_monitor '{}'
   ```
@@ -101,8 +101,8 @@ These commands test the new anomaly detection background loop and the user appro
   cargo run -p cli -- memory-search "Approval"
   ```
 
-- **Test Anti-Theft Tools**
-  The new anti-theft tools (`lock_device`, `alert_user`, `track_location`) have been added to the registry. You can execute them directly (e.g., the alert tool):
+- **Test Anti-Theft Tools** *(stub implementations)*
+  The anti-theft tools (`lock_device`, `alert_user`, `track_location`) are registered as stubs (they return mock responses rather than invoking native OS APIs). You can execute them directly (e.g., the alert tool):
   ```bash
   cargo run -p cli -- tool execute alert_user '{"message": "THIS IS A TEST ALERT"}'
   ```
